@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { FaEye, FaEyeSlash } from 'react-icons/fa'; // 👈 Add this
+import { FaEye, FaEyeSlash } from 'react-icons/fa';
 import './LoginPage.css';
 
 function LoginPage() {
@@ -11,10 +11,12 @@ function LoginPage() {
   const [error, setError] = useState('');
   const navigate = useNavigate();
 
-  const API_BASE = process.env.REACT_APP_API_URL;
+  // ✅ Use fallback URL if env variable not defined
+  const API_BASE = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
   const handleLogin = async () => {
     setError('');
+
     try {
       const response = await fetch(`${API_BASE}/api/auth/login`, {
         method: 'POST',
@@ -27,12 +29,18 @@ function LoginPage() {
         }),
       });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Login failed');
+      // ✅ If backend doesn't return JSON (e.g. HTML), handle gracefully
+      const contentType = response.headers.get('content-type');
+      if (!contentType || !contentType.includes('application/json')) {
+        throw new Error('Server returned invalid response (not JSON)');
       }
 
       const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || 'Login failed');
+      }
+
       const { token, user } = data;
 
       if (!token || !user) {
@@ -49,7 +57,7 @@ function LoginPage() {
         navigate('/employee-dashboard');
       }
     } catch (err) {
-      console.error('Login error:', err);
+      console.error('❌ Login error:', err);
       setError(err.message || 'Login failed. Please try again.');
     }
   };
