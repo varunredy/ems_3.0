@@ -1,22 +1,37 @@
 import React, { useState } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
-import './EmployeeDashboard.css';
+import { Outlet, useNavigate, useLocation } from 'react-router-dom';
+import { FaHome, FaUser, FaCalendarAlt, FaTasks, FaClock, FaSignOutAlt } from 'react-icons/fa';
+import './DashboardLayout.css';
 
 const EmployeeDashboardLayout = () => {
   const navigate = useNavigate();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
 
-  const navItems = [
-    { key: '', label: 'Dashboard' },
-    { key: 'profile', label: 'Profile' },
-    { key: 'leave', label: 'Leave Management' },
-    { key: 'tasks', label: 'Task Tracking' },
-    { key: 'correction', label: 'Punch Correction' },
+  const user = JSON.parse(localStorage.getItem('user'));
+  const userName = user?.name || 'Employee';
+
+  const navSections = [
+    {
+      label: 'Main',
+      items: [
+        { key: '', label: 'Dashboard', icon: <FaHome /> },
+        { key: 'profile', label: 'My Profile', icon: <FaUser /> },
+      ]
+    },
+    {
+      label: 'Work',
+      items: [
+        { key: 'leave', label: 'Leave Management', icon: <FaCalendarAlt /> },
+        { key: 'tasks', label: 'My Tasks', icon: <FaTasks /> },
+        { key: 'correction', label: 'Punch Correction', icon: <FaClock /> },
+      ]
+    }
   ];
 
   const handleNavigate = (key) => {
     navigate(`/employee-dashboard/${key}`);
-    setMenuOpen(false); // Close menu on navigation
+    setMenuOpen(false);
   };
 
   const handleLogout = () => {
@@ -25,28 +40,102 @@ const EmployeeDashboardLayout = () => {
     navigate('/');
   };
 
+  const isActive = (key) => {
+    const currentPath = location.pathname.replace('/employee-dashboard/', '').replace('/employee-dashboard', '');
+    return currentPath === key;
+  };
+
+  const getPageTitle = () => {
+    const currentPath = location.pathname.replace('/employee-dashboard/', '').replace('/employee-dashboard', '');
+    for (const section of navSections) {
+      const item = section.items.find(i => i.key === currentPath);
+      if (item) return item.label;
+    }
+    return 'Dashboard';
+  };
+
+  const getInitials = (name) => {
+    return name.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+  };
+
   return (
-    <>
-      <nav className="navbar">
-        <div className="navbar-brand">ISAR EMS - Employee</div>
-        <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)}>
-          ☰
-        </button>
-        <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
-          {navItems.map(link => (
-            <li key={link.key}>
-              <button onClick={() => handleNavigate(link.key)}>{link.label}</button>
-            </li>
+    <div className="dashboard-layout">
+      {/* Sidebar Overlay for Mobile */}
+      <div 
+        className={`sidebar-overlay ${menuOpen ? 'visible' : ''}`} 
+        onClick={() => setMenuOpen(false)}
+      />
+
+      {/* Sidebar */}
+      <aside className={`sidebar ${menuOpen ? 'open' : ''}`}>
+        <div className="sidebar-header">
+          <div className="sidebar-logo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <div className="sidebar-brand">
+            <span className="sidebar-brand-name">ISAR EMS</span>
+            <span className="sidebar-brand-role">Employee Portal</span>
+          </div>
+        </div>
+
+        <nav className="sidebar-nav">
+          {navSections.map((section, idx) => (
+            <React.Fragment key={idx}>
+              <div className="sidebar-section-label">{section.label}</div>
+              {section.items.map(item => (
+                <button
+                  key={item.key}
+                  className={`sidebar-nav-item ${isActive(item.key) ? 'active' : ''}`}
+                  onClick={() => handleNavigate(item.key)}
+                >
+                  <span className="sidebar-nav-icon">{item.icon}</span>
+                  <span className="sidebar-nav-text">{item.label}</span>
+                </button>
+              ))}
+            </React.Fragment>
           ))}
-          <li>
-            <button className="logout-button" onClick={handleLogout}>Logout</button>
-          </li>
-        </ul>
-      </nav>
-      <div className="dashboard-content">
-        <Outlet />
-      </div>
-    </>
+        </nav>
+
+        <div className="sidebar-footer">
+          <div className="sidebar-user-info">
+            <div className="sidebar-avatar">{getInitials(userName)}</div>
+            <div className="sidebar-user-details">
+              <span className="sidebar-user-name">{userName}</span>
+              <span className="sidebar-user-role">Employee</span>
+            </div>
+          </div>
+          <button className="sidebar-logout-btn" onClick={handleLogout}>
+            <FaSignOutAlt />
+            <span>Sign Out</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="main-content">
+        <header className="top-header">
+          <div className="top-header-left">
+            <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+              ☰
+            </button>
+            <h1 className="page-title">{getPageTitle()}</h1>
+          </div>
+          <div className="top-header-right">
+            <div className="header-badge">
+              <span className="header-badge-dot"></span>
+              Online
+            </div>
+          </div>
+        </header>
+        <div className="content-area">
+          <Outlet />
+        </div>
+      </main>
+    </div>
   );
 };
 

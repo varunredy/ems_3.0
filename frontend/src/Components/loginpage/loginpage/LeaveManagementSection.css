@@ -1,177 +1,23 @@
-.leave-management-section {
-  margin-top: 2rem;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.leave-management-section h3 {
-  margin-bottom: 1rem;
-  font-size: 1.4rem;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.filters input,
-.filters select {
-  padding: 0.5rem;
-  border-radius: 0.4rem;
-  border: 1px solid #ccc;
-}
-
-.leave-table {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.leave-table th,
-.leave-table td {
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  text-align: center;
-}
-
-.approve {
-  background-color: #28a745;
-  color: white;
-  border: none;
-  padding: 0.4rem 0.7rem;
-  margin-right: 0.3rem;
-  border-radius: 0.4rem;
-  cursor: pointer;
-}
-
-.reject {
-  background-color: #dc3545;
-  color: white;
-  border: none;
-  padding: 0.4rem 0.7rem;
-  border-radius: 0.4rem;
-  cursor: pointer;
-}
-
-@media (max-width: 600px) {
-  .leave-table th,
-  .leave-table td {
-    font-size: 0.9rem;
-    padding: 0.4rem;
-  }
-
-  .filters {
-    flex-direction: column;
-  }
-}
-.leave-management-section {
-  padding: 1rem;
-  font-family: 'Segoe UI', sans-serif;
-}
-
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-  margin-bottom: 1rem;
-}
-
-.filters input,
-.filters select {
-  padding: 0.5rem;
-  font-size: 1rem;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-}
-
-/* Table Base Style */
-.leave-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-}
-
-.leave-table th,
-.leave-table td {
-  padding: 0.75rem;
-  border: 1px solid #ddd;
-  text-align: left;
-}
-
-.leave-table th {
-  background-color: #007bff;
-  color: white;
-}
-
-/* Action buttons */
-.leave-table .approve,
-.leave-table .reject {
-  margin-right: 0.5rem;
-  padding: 0.3rem 0.6rem;
-  border: none;
-  border-radius: 4px;
-  font-size: 0.85rem;
-  cursor: pointer;
-}
-
-.leave-table .approve {
-  background-color: #28a745;
-  color: white;
-}
-
-.leave-table .reject {
-  background-color: #dc3545;
-  color: white;
-}
-
-/* ✅ Mobile Responsive Styling */
-@media (max-width: 768px) {
-  .leave-table,
-  .leave-table thead,
-  .leave-table tbody,
-  .leave-table th,
-  .leave-table td,
-  .leave-table tr {
-    display: block;
-    width: 100%;
-  }
-
-  .leave-table thead {
-    display: none;
-  }
-
-  .leave-table tr {
-    margin-bottom: 1rem;
-    background: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 8px;
-    padding: 0.75rem;
-  }
-
-  .leave-table td {
-    display: flex;
-    justify-content: space-between;
-    padding: 0.5rem 1rem;
-    border: none;
-    border-bottom: 1px solid #eee;
-    font-size: 0.95rem;
-  }
-
-  .leave-table td::before {
-    content: attr(data-label);
-    font-weight: bold;
-    flex: 1;
-    color: #333;
-  }
-
-  .leave-table td:last-child {
-    border-bottom: none;
-  }
-
-  .leave-table .approve,
-  .leave-table .reject {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.8rem;
-    margin: 0.25rem 0.25rem 0 0;
-  }
+/* ===== Leave Management - Premium SaaS ===== */
+.leave-management-section { animation: fadeIn 0.3s ease-out; }
+.leave-management-section h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary); }
+.leave-management-section .filters { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.25rem; padding: 1rem 1.25rem; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-xl); align-items: center; }
+.leave-management-section .filters input, .leave-management-section .filters select { padding: 0.5rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.85rem; font-family: 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-primary); }
+.leave-management-section .filters input:focus, .leave-management-section .filters select:focus { outline: none; border-color: var(--primary-500); box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1); }
+.responsive-leave-table { overflow-x: auto; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-xl); box-shadow: var(--shadow-card); }
+.leave-management-section .leave-table { width: 100%; border-collapse: collapse; }
+.leave-management-section .leave-table th { background: var(--gray-50); color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.leave-management-section .leave-table td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-light); color: var(--text-primary); font-size: 0.85rem; }
+.leave-management-section .leave-table tbody tr:hover { background: var(--gray-50); }
+.leave-management-section .leave-table tbody tr:last-child td { border-bottom: none; }
+.leave-management-section button.approve { background: var(--success-50); color: var(--success-600); border: none; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: all var(--transition-fast); margin-right: 0.5rem; }
+.leave-management-section button.approve:hover { background: rgba(34, 197, 94, 0.15); transform: none; }
+.leave-management-section button.reject { background: var(--danger-50); color: var(--danger-600); border: none; padding: 0.35rem 0.75rem; border-radius: var(--radius-sm); cursor: pointer; font-weight: 600; font-size: 0.8rem; transition: all var(--transition-fast); }
+.leave-management-section button.reject:hover { background: rgba(239, 68, 68, 0.15); transform: none; }
+@media screen and (max-width: 768px) {
+  .leave-management-section .filters { flex-direction: column; align-items: stretch; }
+  .responsive-leave-table thead tr { display: none; }
+  .responsive-leave-table tr { display: block; margin-bottom: 0.75rem; border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 0.75rem; }
+  .responsive-leave-table td { display: flex; justify-content: space-between; padding: 0.4rem 0; border-bottom: none; font-size: 0.8rem; }
+  .responsive-leave-table td::before { content: attr(data-label); font-weight: 600; color: var(--text-secondary); }
 }

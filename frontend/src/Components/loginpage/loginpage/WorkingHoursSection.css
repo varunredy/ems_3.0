@@ -1,25 +1,15 @@
-.working-hours-section {
-  margin-top: 2rem;
-  background: #fff;
-  padding: 20px;
-  border-radius: 8px;
-}
-
-.working-hours-section table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 1rem;
-}
-
-.working-hours-section th,
-.working-hours-section td {
-  padding: 10px;
-  border: 1px solid #ddd;
-  text-align: center;
-}
-
-.working-hours-section input[type="month"] {
-  padding: 6px;
-  margin-left: 10px;
-  margin-bottom: 10px;
-}
+/* ===== Working Hours - Premium SaaS ===== */
+.working-hours-section { animation: fadeIn 0.3s ease-out; max-width: 800px; }
+.working-hours-section h3 { font-size: 1.25rem; font-weight: 700; margin-bottom: 1.25rem; color: var(--text-primary); }
+.working-hours-section label { font-weight: 600; font-size: 0.8rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 0.5rem; }
+.working-hours-section input[type="month"] { padding: 0.5rem 0.875rem; border: 1px solid var(--border-color); border-radius: var(--radius-md); font-size: 0.85rem; font-family: 'Inter', sans-serif; color: var(--text-primary); background: var(--bg-secondary); margin-bottom: 1rem; }
+.working-hours-section table { width: 100%; border-collapse: collapse; background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-xl); overflow: hidden; }
+.working-hours-section th { background: var(--gray-50); color: var(--text-secondary); font-weight: 600; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.05em; padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--border-color); }
+.working-hours-section td { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border-light); color: var(--text-primary); font-size: 0.85rem; }
+.working-hours-section tbody tr:hover { background: var(--gray-50); }
+.desktop-only { display: table; width: 100%; }
+.mobile-only { display: none; }
+.working-hours-card { background: var(--bg-secondary); border: 1px solid var(--border-color); padding: 1rem; border-radius: var(--radius-lg); margin-bottom: 0.75rem; }
+.working-hours-card p { margin: 0.25rem 0; font-size: 0.85rem; }
+.total-hours-mobile { padding: 0.75rem 1rem; background: var(--primary-50); border-radius: var(--radius-lg); margin-top: 0.5rem; }
+@media (max-width: 768px) { .desktop-only { display: none; } .mobile-only { display: block; } }

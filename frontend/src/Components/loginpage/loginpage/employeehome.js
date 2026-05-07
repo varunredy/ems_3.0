@@ -3,6 +3,7 @@ import './employeehome.css';
 import { useNavigate } from 'react-router-dom';
 import { getLocalIP } from './utils/getLocalIP';
 import { authFetch } from './utils/authFetch';
+import { FaWifi, FaGlobe, FaCloudUploadAlt, FaSignInAlt, FaSignOutAlt, FaDownload } from 'react-icons/fa';
 
 function EmployeeHome() {
   const navigate = useNavigate();
@@ -213,69 +214,85 @@ function EmployeeHome() {
   };
 
   return (
-    <div className="dashboard-container">
-      <div className="dashboard-header">
-        <p className="text">Welcome {user?.name || 'Employee'}</p>
-        <div className="clock">{clock.toLocaleTimeString()}</div>
+    <div className="employee-home">
+      {/* Welcome Bar */}
+      <div className="emp-welcome-bar">
+        <span className="text">Welcome, {user?.name || 'Employee'}</span>
+        <span className="clock">{clock.toLocaleTimeString()}</span>
       </div>
 
-      <div className="dashboard-card">
-        <p>
-          <strong>Your IP(s):</strong> {ip || 'Fetching...'}
-        </p>
-        <p>
-          <strong>WiFi Allowed:</strong> {wifiAllowed ? '✅' : '❌'}
-        </p>
+      {/* Info Cards */}
+      <div className="emp-info-grid">
+        <div className="emp-info-card">
+          <div className="emp-info-card-label">
+            <FaGlobe /> Your IP Address
+          </div>
+          <div className="emp-info-card-value">{ip || 'Fetching...'}</div>
+        </div>
+        <div className="emp-info-card">
+          <div className="emp-info-card-label">
+            <FaWifi /> WiFi Status
+          </div>
+          <div className={`emp-info-card-value ${wifiAllowed ? 'allowed' : 'denied'}`}>
+            {wifiAllowed ? '✅ Connected to Allowed Network' : '❌ Not on Allowed Network'}
+          </div>
+        </div>
+      </div>
 
+      {/* Main Dashboard Card */}
+      <div className="dashboard-card">
         {!status.punch_in && (
           <div className="photo-section">
+            <p style={{marginBottom: '0.5rem', fontWeight: 600, color: 'var(--text-secondary)'}}>
+              <FaCloudUploadAlt /> Upload selfie for punch-in
+            </p>
             <input type="file" accept="image/*" onChange={handlePhotoUpload} />
-            {photo && <p>✅ Photo selected for Punch In</p>}
+            {photo && <p>✅ Photo selected — Ready to punch in</p>}
           </div>
         )}
 
         <div className="punch-status">
-          <h3>Attendance Status (Today)</h3>
+          <h3>Attendance Status — Today</h3>
           {!status.punch_in && <p>❌ Not yet punched in</p>}
           {status.punch_in && !status.punch_out && (
-            <p>✅ Punched In at {formatTime(status.punch_in)}</p>
+            <p>✅ Punched In at <strong>{formatTime(status.punch_in)}</strong></p>
           )}
           {status.punch_in && status.punch_out && (
             <p>
-              ✅ Punched In at {formatTime(status.punch_in)}, Out at{' '}
-              {formatTime(status.punch_out)}
+              ✅ Punched In at <strong>{formatTime(status.punch_in)}</strong>, 
+              Out at <strong>{formatTime(status.punch_out)}</strong>
             </p>
           )}
         </div>
 
         {status.punch_in && !status.punch_out && (
-          <p>
-            <strong>Live Timer:</strong> {workDuration}
-          </p>
+          <div className="live-timer">
+            🕐 {workDuration}
+          </div>
         )}
 
         {status.punch_in && status.punch_out && (
-          <p>
+          <p style={{marginTop: '0.75rem'}}>
             <strong>Total Duration:</strong> {calculateWorkingHours()}
           </p>
         )}
 
         <div className="punch-buttons">
           <button onClick={handlePunchIn} disabled={!!status.punch_in}>
-            Punch In
+            <FaSignInAlt /> Punch In
           </button>
           <button
             onClick={handlePunchOut}
             disabled={!status.punch_in || !!status.punch_out}
           >
-            Punch Out
+            <FaSignOutAlt /> Punch Out
           </button>
         </div>
 
         <div className="download-buttons">
           <h3>Download Reports</h3>
-          <button onClick={handleDownloadAttendance}>Attendance CSV</button>
-          <button onClick={handleDownloadLeaves}>Leave CSV</button>
+          <button onClick={handleDownloadAttendance}><FaDownload /> Attendance CSV</button>
+          <button onClick={handleDownloadLeaves}><FaDownload /> Leave CSV</button>
         </div>
 
         {error && <p className="error">{error}</p>}

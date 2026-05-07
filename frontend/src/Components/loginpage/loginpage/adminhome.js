@@ -2,6 +2,7 @@ import { useEffect, useState, useCallback } from 'react';
 import './adminhome.css';
 import { useNavigate } from 'react-router-dom';
 import { authFetch } from './utils/authFetch';
+import { FaUsers, FaSignInAlt, FaSignOutAlt, FaDownload, FaPlus, FaTrash, FaSave, FaCamera, FaChevronDown, FaChevronUp } from 'react-icons/fa';
 
 const AdminDashboard = () => {
   const [records, setRecords] = useState([]);
@@ -201,51 +202,90 @@ const AdminDashboard = () => {
   };
 
   return (
-    <div className="admin-dashboard">
-      <div className="dashboard-header">
-        <h2>Welcome, {adminName} 👋</h2>
+    <div className="admin-home">
+      {/* Welcome Section */}
+      <div className="admin-welcome">
+        <h2>Welcome back, {adminName} 👋</h2>
+        <p>Here's what's happening with your team today.</p>
       </div>
 
-      <div className="admin-stats">
-        <div className="stat-card"><h4>Total Employees</h4><p>{totalEmployees}</p></div>
-        <div className="stat-card"><h4>Today's Punch-ins</h4><p>{todayPunchIns}</p></div>
-        <div className="stat-card"><h4>Today's Punch-outs</h4><p>{todayPunchOuts}</p></div>
+      {/* Stats Grid */}
+      <div className="stats-grid">
+        <div className="stat-card">
+          <div className="stat-card-header">
+            <h4>Total Employees</h4>
+            <div className="stat-card-icon"><FaUsers /></div>
+          </div>
+          <div className="stat-value">{totalEmployees}</div>
+          <div className="stat-subtitle">Active team members</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-header">
+            <h4>Today's Check-ins</h4>
+            <div className="stat-card-icon"><FaSignInAlt /></div>
+          </div>
+          <div className="stat-value">{todayPunchIns}</div>
+          <div className="stat-subtitle">Punched in today</div>
+        </div>
+        <div className="stat-card">
+          <div className="stat-card-header">
+            <h4>Today's Check-outs</h4>
+            <div className="stat-card-icon"><FaSignOutAlt /></div>
+          </div>
+          <div className="stat-value">{todayPunchOuts}</div>
+          <div className="stat-subtitle">Completed work today</div>
+        </div>
       </div>
-      
+
+      {/* Filter Bar */}
       <div className="filter-bar">
-        <input type="text" placeholder="Search by name or ID" value={search} onChange={(e) => setSearch(e.target.value)} />
-        <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} />
-        <button onClick={handleExportCSV}>Export CSV</button>
+        <input 
+          type="text" 
+          placeholder="🔍 Search by name or ID..." 
+          value={search} 
+          onChange={(e) => setSearch(e.target.value)} 
+        />
+        <input 
+          type="date" 
+          value={selectedDate} 
+          onChange={(e) => setSelectedDate(e.target.value)} 
+        />
+        <button className="btn btn-primary" onClick={handleExportCSV}>
+          <FaDownload /> Export CSV
+        </button>
       </div>
 
       {error && <p className="error-msg">{error}</p>}
 
-      <h3>Employees</h3>
-      <button onClick={toggleEmployees} className="toggle-btn">
-        {showEmployees ? 'Hide Employees' : 'Show Employees'}
-      </button>
+      {/* Employee Management */}
+      <div className="section-header">
+        <h3>Team Members</h3>
+        <button className="toggle-btn" onClick={toggleEmployees}>
+          {showEmployees ? <><FaChevronUp /> Hide</>  : <><FaChevronDown /> Show</>}
+        </button>
+      </div>
 
       {showEmployees && (
         <>
           <div className="employee-form">
-            <input placeholder="Name" value={newEmployee.name} onChange={(e) => setNewEmployee({ ...newEmployee, name: e.target.value })} />
+            <input placeholder="Full Name" value={newEmployee.name} onChange={(e) => setNewEmployee({ ...newEmployee, name: e.target.value })} />
             <input placeholder="Employee ID" value={newEmployee.employee_id} onChange={(e) => setNewEmployee({ ...newEmployee, employee_id: e.target.value })} />
-            <input placeholder="Email" value={newEmployee.email} onChange={(e) => setNewEmployee({ ...newEmployee, email: e.target.value })} />
-            <input placeholder="Phone" value={newEmployee.phone} onChange={(e) => setNewEmployee({ ...newEmployee, phone: e.target.value })} />
+            <input placeholder="Email Address" value={newEmployee.email} onChange={(e) => setNewEmployee({ ...newEmployee, email: e.target.value })} />
+            <input placeholder="Phone Number" value={newEmployee.phone} onChange={(e) => setNewEmployee({ ...newEmployee, phone: e.target.value })} />
             <input placeholder="Password" type="password" value={newEmployee.password} onChange={(e) => setNewEmployee({ ...newEmployee, password: e.target.value })} />
-            <input placeholder="Position" value={newEmployee.position} onChange={(e) => setNewEmployee({ ...newEmployee, position: e.target.value })} />
+            <input placeholder="Position / Role Title" value={newEmployee.position} onChange={(e) => setNewEmployee({ ...newEmployee, position: e.target.value })} />
             <select value={newEmployee.role} onChange={(e) => setNewEmployee({ ...newEmployee, role: e.target.value })}>
               <option value="employee">Employee</option>
               <option value="admin">Admin</option>
             </select>
-            <button onClick={handleAddEmployee}>Add Employee</button>
+            <button onClick={handleAddEmployee}><FaPlus /> Add Employee</button>
           </div>
 
           <ul className="employee-list">
             {employees.map(emp => (
               <li key={emp._id}>
                 <strong>{emp.name}</strong> ({emp.email})<br />
-                Position: {emp.position || 'N/A'} | Role: {emp.role || 'N/A'}<br />
+                Position: {emp.position || 'N/A'} &middot; Role: {emp.role || 'N/A'}<br />
                 Leave Quota:
                 <input
                   type="number"
@@ -258,19 +298,22 @@ const AdminDashboard = () => {
                       )
                     );
                   }}
-                  style={{ width: '60px', margin: '0 10px' }}
                 />
-                <button onClick={() => updateLeaveQuota(emp._id, emp.leave_quota)}>Save</button>
-                <button onClick={() => handleDeleteEmployee(emp._id)}>Delete</button>
+                <button onClick={() => updateLeaveQuota(emp._id, emp.leave_quota)}><FaSave /> Save</button>
+                <button onClick={() => handleDeleteEmployee(emp._id)}><FaTrash /> Delete</button>
               </li>
             ))}
           </ul>
         </>
       )}
 
-      <h3>Attendance</h3>
+      {/* Attendance Section */}
+      <div className="section-header">
+        <h3>Attendance Records</h3>
+      </div>
+
       {filtered.length === 0 ? (
-        <p>No records found.</p>
+        <p style={{ color: 'var(--text-tertiary)', padding: '1rem' }}>No records found.</p>
       ) : (
         <div className="responsive-table-wrapper">
           <table>
@@ -294,20 +337,21 @@ const AdminDashboard = () => {
                   <td data-label="IP">{record.ip}</td>
                   <td data-label="Date">
                     {record.date ? new Date(record.date).toLocaleDateString('en-IN', {
-                     weekday: 'short', // Thu
-                    day: '2-digit',   // 07
-                     month: 'short',   // Aug
-                     year: 'numeric'   // 2025
+                     weekday: 'short',
+                    day: '2-digit',
+                     month: 'short',
+                     year: 'numeric'
                      }) : '-'}
                   </td>
-
                   <td data-label="Punch In">{record.punch_in_time ? new Date(record.punch_in_time).toLocaleTimeString() : '-'}</td>
                   <td data-label="Punch Out">{record.punch_out_time ? new Date(record.punch_out_time).toLocaleTimeString() : '-'}</td>
                   <td data-label="Selfie">
                     {record.photo_path ? (
-                      <button onClick={() => handleViewPhoto(record.id)}>View</button>
+                      <button onClick={() => handleViewPhoto(record.id)}>
+                        <FaCamera /> View
+                      </button>
                     ) : (
-                      'No Image'
+                      <span style={{color: 'var(--text-tertiary)'}}>—</span>
                     )}
                   </td>
                 </tr>
